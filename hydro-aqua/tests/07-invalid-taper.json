@@ -1,0 +1,11 @@
+{
+  "entry": "hydro-net-cup",
+  "params": {
+    "preset": "custom",
+    "top_diameter": 40.0,
+    "bottom_diameter": 45.0
+  },
+  "expect": {
+    "error": "invalid_input"
+  }
+}

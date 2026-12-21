@@ -1,0 +1,14 @@
+{
+  "entry": "coral-frag-rack",
+  "params": {
+    "columns": 4,
+    "rows": 2,
+    "plug_standard": "standard-3-8",
+    "mount_type": "magnetic"
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

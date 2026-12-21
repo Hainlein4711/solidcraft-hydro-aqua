@@ -1,0 +1,13 @@
+{
+  "entry": "rim-probe-holder",
+  "params": {
+    "glass_thickness": 10.0,
+    "holder_mode": "combo",
+    "slot_count": 4
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

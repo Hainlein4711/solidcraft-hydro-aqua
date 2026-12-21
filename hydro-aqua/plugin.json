@@ -1,0 +1,466 @@
+{
+  "id": "hydro-aqua",
+  "name": "Hydro & Aqua",
+  "version": "0.1.0",
+  "min_host_version": "0.68.0",
+  "description": "Parametric aquarium & hydroponics hardware: glass-rim probe & dosing holders, magnetic/rim coral frag racks, tapered net cups, NFT/tower pipe collars, and hose rim clips.",
+  "capabilities": [
+    "commands@0.2"
+  ],
+  "updates": {
+    "github": "Hainlein4711/solidcraft-hydro-aqua"
+  },
+  "runtime": {
+    "module": "hydro-aqua.wasm",
+    "commands": [
+      "inspect.measure",
+      "solid.box",
+      "solid.cylinder",
+      "solid.cone",
+      "solid.extrude",
+      "sketch.create",
+      "sketch.line",
+      "sketch.rectangle.rounded",
+      "sketch.rectangle.two_point",
+      "sketch.finish",
+      "view.fit",
+      "plugin.preview"
+    ],
+    "ribbon_groups": [
+      {
+        "label": "Hydro & Aqua",
+        "entries": [
+          "rim-probe-holder",
+          "coral-frag-rack",
+          "hydro-net-cup",
+          "nft-pipe-collar",
+          "hose-rim-clip"
+        ],
+        "icon": "icons/hydro-aqua.svg"
+      }
+    ],
+    "entries": [
+      {
+        "name": "rim-probe-holder",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Aquarium Rim Probe & Dosing Holder",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create holder",
+          "x-solidcraft-icon": "icons/rim-probe-holder.svg",
+          "properties": {
+            "glass_thickness": {
+              "type": "number",
+              "title": "Glass / acrylic thickness",
+              "default": 10.0,
+              "minimum": 4.0,
+              "maximum": 22.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Tank rim"
+            },
+            "rim_depth": {
+              "type": "number",
+              "title": "Clamp leg depth",
+              "default": 28.0,
+              "minimum": 16.0,
+              "maximum": 50.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Tank rim"
+            },
+            "holder_mode": {
+              "type": "string",
+              "title": "Holder mode",
+              "enum": [
+                "dosing-tubes",
+                "probes",
+                "combo"
+              ],
+              "default": "combo",
+              "x-solidcraft-section": "Ports"
+            },
+            "slot_count": {
+              "type": "integer",
+              "title": "Port count",
+              "default": 4,
+              "minimum": 2,
+              "maximum": 6,
+              "x-solidcraft-section": "Ports"
+            },
+            "thumbscrew_size": {
+              "type": "string",
+              "title": "Nylon thumbscrew",
+              "enum": [
+                "m5",
+                "m6"
+              ],
+              "default": "m6",
+              "x-solidcraft-section": "Hardware"
+            },
+            "wall_thickness": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 4.5,
+              "minimum": 3.0,
+              "maximum": 8.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Hardware"
+            }
+          }
+        }
+      },
+      {
+        "name": "coral-frag-rack",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Coral Frag Plug Rack",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create rack",
+          "x-solidcraft-icon": "icons/coral-frag-rack.svg",
+          "properties": {
+            "columns": {
+              "type": "integer",
+              "title": "Plug columns",
+              "default": 4,
+              "minimum": 2,
+              "maximum": 6,
+              "x-solidcraft-section": "Grid"
+            },
+            "rows": {
+              "type": "integer",
+              "title": "Plug rows",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 4,
+              "x-solidcraft-section": "Grid"
+            },
+            "plug_standard": {
+              "type": "string",
+              "title": "Frag plug stem",
+              "enum": [
+                "standard-3-8",
+                "large-1-2",
+                "custom"
+              ],
+              "default": "standard-3-8",
+              "x-solidcraft-section": "Grid"
+            },
+            "plug_diameter": {
+              "type": "number",
+              "title": "Plug stem bore",
+              "default": 10.5,
+              "minimum": 8.0,
+              "maximum": 18.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Grid",
+              "x-solidcraft-visible-when": {
+                "field": "plug_standard",
+                "eq": "custom"
+              }
+            },
+            "plug_pitch": {
+              "type": "number",
+              "title": "Plug center pitch",
+              "default": 28.0,
+              "minimum": 20.0,
+              "maximum": 45.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Grid"
+            },
+            "mount_type": {
+              "type": "string",
+              "title": "Mounting style",
+              "enum": [
+                "magnetic",
+                "rim-hung"
+              ],
+              "default": "magnetic",
+              "x-solidcraft-section": "Mounting"
+            },
+            "magnet_diameter": {
+              "type": "number",
+              "title": "Magnet pocket OD",
+              "default": 25.4,
+              "minimum": 15.0,
+              "maximum": 36.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Mounting",
+              "x-solidcraft-visible-when": {
+                "field": "mount_type",
+                "eq": "magnetic"
+              }
+            },
+            "magnet_thickness": {
+              "type": "number",
+              "title": "Magnet depth",
+              "default": 4.5,
+              "minimum": 2.0,
+              "maximum": 8.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Mounting",
+              "x-solidcraft-visible-when": {
+                "field": "mount_type",
+                "eq": "magnetic"
+              }
+            },
+            "glass_thickness": {
+              "type": "number",
+              "title": "Glass thickness",
+              "default": 10.0,
+              "minimum": 4.0,
+              "maximum": 20.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Mounting",
+              "x-solidcraft-visible-when": {
+                "field": "mount_type",
+                "eq": "rim-hung"
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "hydro-net-cup",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Hydroponic Net Cup",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create net cup",
+          "x-solidcraft-icon": "icons/hydro-net-cup.svg",
+          "properties": {
+            "preset": {
+              "type": "string",
+              "title": "Cup size",
+              "enum": [
+                "2-inch",
+                "3-inch",
+                "custom"
+              ],
+              "default": "2-inch",
+              "x-solidcraft-section": "Size"
+            },
+            "top_diameter": {
+              "type": "number",
+              "title": "Top body OD",
+              "default": 48.0,
+              "minimum": 30.0,
+              "maximum": 120.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Size",
+              "x-solidcraft-visible-when": {
+                "field": "preset",
+                "eq": "custom"
+              }
+            },
+            "bottom_diameter": {
+              "type": "number",
+              "title": "Bottom OD",
+              "default": 34.0,
+              "minimum": 18.0,
+              "maximum": 100.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Size",
+              "x-solidcraft-visible-when": {
+                "field": "preset",
+                "eq": "custom"
+              }
+            },
+            "height": {
+              "type": "number",
+              "title": "Cup height",
+              "default": 50.0,
+              "minimum": 25.0,
+              "maximum": 110.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Size",
+              "x-solidcraft-visible-when": {
+                "field": "preset",
+                "eq": "custom"
+              }
+            },
+            "rim_width": {
+              "type": "number",
+              "title": "Top flange overhang",
+              "default": 4.5,
+              "minimum": 2.0,
+              "maximum": 10.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Mesh & rim"
+            },
+            "wall_thickness": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 2.4,
+              "minimum": 1.6,
+              "maximum": 4.5,
+              "unit": "mm",
+              "x-solidcraft-section": "Mesh & rim"
+            },
+            "slit_count": {
+              "type": "integer",
+              "title": "Root slits",
+              "default": 8,
+              "minimum": 4,
+              "maximum": 12,
+              "x-solidcraft-section": "Mesh & rim"
+            }
+          }
+        }
+      },
+      {
+        "name": "nft-pipe-collar",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Hydroponic Pipe Saddle & Tower Pod",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create collar",
+          "x-solidcraft-icon": "icons/nft-pipe-collar.svg",
+          "properties": {
+            "pipe_standard": {
+              "type": "string",
+              "title": "Pipe / tower OD",
+              "enum": [
+                "dn50",
+                "dn75",
+                "dn110",
+                "custom"
+              ],
+              "default": "dn110",
+              "x-solidcraft-section": "Pipe"
+            },
+            "pipe_diameter": {
+              "type": "number",
+              "title": "Custom pipe OD",
+              "default": 110.0,
+              "minimum": 40.0,
+              "maximum": 160.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Pipe",
+              "x-solidcraft-visible-when": {
+                "field": "pipe_standard",
+                "eq": "custom"
+              }
+            },
+            "cup_diameter": {
+              "type": "number",
+              "title": "Net-cup bore ID",
+              "default": 50.0,
+              "minimum": 28.0,
+              "maximum": 85.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Pod"
+            },
+            "pod_angle": {
+              "type": "number",
+              "title": "Pod tilt angle",
+              "default": 45.0,
+              "minimum": 30.0,
+              "maximum": 65.0,
+              "unit": "deg",
+              "x-solidcraft-section": "Pod"
+            },
+            "collar_width": {
+              "type": "number",
+              "title": "Saddle collar width",
+              "default": 72.0,
+              "minimum": 45.0,
+              "maximum": 120.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Pod"
+            },
+            "wall_thickness": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 3.5,
+              "minimum": 2.4,
+              "maximum": 7.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Pod"
+            }
+          }
+        }
+      },
+      {
+        "name": "hose-rim-clip",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Aquarium Hose & Airline Rim Clip",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create clip",
+          "x-solidcraft-icon": "icons/hose-rim-clip.svg",
+          "properties": {
+            "glass_thickness": {
+              "type": "number",
+              "title": "Glass thickness",
+              "default": 8.0,
+              "minimum": 4.0,
+              "maximum": 19.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Tank rim"
+            },
+            "hose_standard": {
+              "type": "string",
+              "title": "Hose / airline size",
+              "enum": [
+                "airline-6mm",
+                "hose-12-16",
+                "hose-16-22",
+                "custom"
+              ],
+              "default": "hose-12-16",
+              "x-solidcraft-section": "Hose"
+            },
+            "hose_diameter": {
+              "type": "number",
+              "title": "Hose OD",
+              "default": 16.0,
+              "minimum": 5.5,
+              "maximum": 30.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Hose",
+              "x-solidcraft-visible-when": {
+                "field": "hose_standard",
+                "eq": "custom"
+              }
+            },
+            "hose_count": {
+              "type": "integer",
+              "title": "Hose clips",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 3,
+              "x-solidcraft-section": "Hose"
+            },
+            "clip_width": {
+              "type": "number",
+              "title": "Clip width",
+              "default": 18.0,
+              "minimum": 10.0,
+              "maximum": 35.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Dimensions"
+            },
+            "wall_thickness": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 3.5,
+              "minimum": 2.4,
+              "maximum": 6.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Dimensions"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

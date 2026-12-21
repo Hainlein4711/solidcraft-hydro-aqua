@@ -1,0 +1,13 @@
+{
+  "entry": "nft-pipe-collar",
+  "params": {
+    "pipe_standard": "dn110",
+    "cup_diameter": 50.0,
+    "pod_angle": 45.0
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

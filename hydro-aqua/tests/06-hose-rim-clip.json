@@ -1,0 +1,13 @@
+{
+  "entry": "hose-rim-clip",
+  "params": {
+    "glass_thickness": 8.0,
+    "hose_standard": "hose-12-16",
+    "hose_count": 2
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

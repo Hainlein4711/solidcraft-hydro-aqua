@@ -1,0 +1,12 @@
+{
+  "entry": "hydro-net-cup",
+  "params": {
+    "preset": "2-inch",
+    "slit_count": 8
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}
