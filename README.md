@@ -16,6 +16,10 @@ Requires SolidCraft 0.68.0 or newer.
 | NFT pipe collar | **Hydroponic Pipe Saddle & Tower Pod** | Curved saddle collar for DN50/DN75/DN110 pipes with angled net-cup planting pod (`30–65°`) |
 | Hose rim clip | **Aquarium Hose & Airline Rim Clip** | Glass-rim U-clip (`4–19 mm`) with 1–3 snap-in C-clips for 6 mm airline or 12/16 & 16/22 mm hoses |
 
+## In SolidCraft
+
+![Hydro & Aqua in SolidCraft](images/in-app.png)
+
 ## Previews
 
 | | |
