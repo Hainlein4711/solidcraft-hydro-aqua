@@ -6,6 +6,16 @@ Parametric aquarium, reef tank, and hydroponics hardware generators for SolidCra
 
 Requires SolidCraft 0.68.0 or newer.
 
+## Install
+
+1. **SolidCraft Workshop:** Open [Hydro & Aqua on SolidCraft Workshop](https://workshop.solidcraft.io/plugin/hainlein/hydro-aqua) and click **Open in SolidCraft**.
+2. **Or Install from URL:** In SolidCraft choose **Preferences › Plugins › Install from URL…** and enter:
+   ```text
+   Hainlein4711/solidcraft-hydro-aqua
+   ```
+
+The plugin requests no folder access, no command groups, and no network permissions.
+
 ## Tools
 
 | Tool | In the Hydro & Aqua drop-down | What it builds |
@@ -30,20 +40,28 @@ Requires SolidCraft 0.68.0 or newer.
 
 ## Works well with
 
-- [Brackets](https://github.com/Hainlein4711/solidcraft-brackets) — reinforced under-cabinet shelf & tubing brackets for sump setups
-- [Enclosures](https://github.com/Hainlein4711/solidcraft-enclosures) — ventilated splash-shield housings for dosing controllers and pH/EC meters
-- [Cable Chain](https://github.com/Hainlein4711/solidcraft-cable-chain) — neat cable combs and strain reliefs for aquarium lighting and pumps
+- [Brackets](https://workshop.solidcraft.io/plugin/hainlein/brackets) — reinforced under-cabinet shelf & tubing brackets for sump setups
+- [Enclosures](https://workshop.solidcraft.io/plugin/hainlein/enclosures) — ventilated splash-shield housings for dosing controllers and pH/EC meters
+- [Cable Chain](https://workshop.solidcraft.io/plugin/hainlein/cable-chain) — neat cable combs and strain reliefs for aquarium lighting and pumps
+
+## More plugins by hainlein
+
+All free and open source:
+
+- **Electronics:** [Enclosures](https://workshop.solidcraft.io/plugin/hainlein/enclosures), [Reference Parts](https://workshop.solidcraft.io/plugin/hainlein/reference-parts), [KiCad PCB Importer](https://workshop.solidcraft.io/plugin/hainlein/kicad-import), [OLED Mockup](https://workshop.solidcraft.io/plugin/hainlein/oled-mockup), [Rack Maker](https://workshop.solidcraft.io/plugin/hainlein/rack-maker), [Smart Home Mounts](https://workshop.solidcraft.io/plugin/hainlein/smarthome-mounts), [Fan & Airflow](https://github.com/Hainlein4711/solidcraft-fan-airflow)
+- **Workshop:** [Brackets](https://workshop.solidcraft.io/plugin/hainlein/brackets), [Extrusion Kit](https://workshop.solidcraft.io/plugin/hainlein/extrusion-kit), [Wall Mounts](https://workshop.solidcraft.io/plugin/hainlein/wall-mounts), [Tool Inserts](https://workshop.solidcraft.io/plugin/hainlein/tool-inserts), [Workshop Jigs](https://workshop.solidcraft.io/plugin/hainlein/workshop-jigs), [Joinery](https://workshop.solidcraft.io/plugin/hainlein/joinery), [Vac Adapter](https://workshop.solidcraft.io/plugin/hainlein/vac-adapter), [Cable Chain](https://workshop.solidcraft.io/plugin/hainlein/cable-chain)
+- **3D printing:** [FDM Toolkit](https://workshop.solidcraft.io/plugin/hainlein/fdm-toolkit), [FDM Mounts & Hardware](https://workshop.solidcraft.io/plugin/hainlein/fdm-mounts), [Project Bundle Exporter](https://workshop.solidcraft.io/plugin/hainlein/project-bundle-export), [OpenSCAD Subset Importer](https://workshop.solidcraft.io/plugin/hainlein/openscad-import), [ArcWeave](https://workshop.solidcraft.io/plugin/hainlein/arcweave), [ArcWeave Exporter](https://workshop.solidcraft.io/plugin/hainlein/arcweave-export)
+- **Hobby:** [Board Game Inserts](https://workshop.solidcraft.io/plugin/hainlein/boardgame-inserts), [Keyboard Plates](https://workshop.solidcraft.io/plugin/hainlein/keyboard-plates), [KLE Keyboard Plate Importer](https://workshop.solidcraft.io/plugin/hainlein/kle-import), [Camera Rig](https://workshop.solidcraft.io/plugin/hainlein/camera-rig), [Astro Mounts](https://workshop.solidcraft.io/plugin/hainlein/astro-mounts), [FPV Parts](https://workshop.solidcraft.io/plugin/hainlein/fpv-parts), [Model Rocketry](https://workshop.solidcraft.io/plugin/hainlein/rocketry), [Sim Rig](https://workshop.solidcraft.io/plugin/hainlein/sim-rig), [Bike & Vanlife](https://workshop.solidcraft.io/plugin/hainlein/bike-vanlife)
 
 ## Feedback
 
-Found a bug or missing pipe/plug size? Open an issue on [GitHub](https://github.com/Hainlein4711/solidcraft-hydro-aqua/issues).
+Found a bug or missing pipe/plug size? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/hydro-aqua) or open an issue on [GitHub](https://github.com/Hainlein4711/solidcraft-hydro-aqua/issues).
 
 ## Support
 
-If this plugin helps your reef or hydro build, consider supporting development:
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-support-FF5E5B.svg?logo=ko-fi&logoColor=white)](https://ko-fi.com/hainlein) [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00.svg?logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/spookyger0)
 
-- [Ko-fi](https://ko-fi.com/hainlein4711)
-- [Buy Me a Coffee](https://buymeacoffee.com/hainlein4711)
+Hydro & Aqua is free and open-source (`MIT OR Apache-2.0`).
 
 ## Licence
 

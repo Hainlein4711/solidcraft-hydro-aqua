@@ -3,10 +3,10 @@
   "id": "hydro-aqua",
   "name": "Hydro & Aqua",
   "kind": "plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
-  "summary": "Parametric aquarium & hydroponics parts: glass-rim probe & dosing holders, coral frag plug racks, tapered net cups, NFT/tower pipe collars & hose rim clips.",
+  "summary": "Aquarium and hydroponics parts to print: rim holders for probes and dosing tubes, coral frag racks, net cups, NFT and tower collars, hose clips.",
   "description": "README.md",
   "category": "home",
   "tags": [
@@ -15,21 +15,22 @@
     "hydroponics",
     "coral-frag",
     "net-cup",
-    "dosing-pump",
+    "dosing",
     "nft",
     "fish-tank",
     "probe-holder",
-    "home"
+    "3d-printing"
   ],
   "permissions": [],
   "files": [
-    { "asset": "hydro-aqua-0.1.0.zip", "role": "package" },
+    { "asset": "hydro-aqua-0.1.1.zip", "role": "package" },
     { "path": "images/workshop-card.png", "role": "image" },
     { "path": "images/rim-probe-dosing.png", "role": "image" },
     { "path": "images/rim-probe-combo.png", "role": "image" },
     { "path": "images/coral-frag-rack.png", "role": "image" },
     { "path": "images/hydro-net-cup.png", "role": "image" },
     { "path": "images/nft-pipe-collar.png", "role": "image" },
-    { "path": "images/hose-rim-clip.png", "role": "image" }
+    { "path": "images/hose-rim-clip.png", "role": "image" },
+    { "path": "images/in-app.png", "role": "image" }
   ]
 }
