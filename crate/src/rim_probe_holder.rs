@@ -111,6 +111,9 @@ pub fn steps(r: &Request, ox: f64) -> Vec<Step> {
         }
     }
 
+    // Planned as it hangs on the glass; built the other way up, so that the closed top and the
+    // shelf lie on the bed and print without supports.
+    common::turn_over(&mut s, outer_y0 + shelf_y1, top_z);
     s
 }
 

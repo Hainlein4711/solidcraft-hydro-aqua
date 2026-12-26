@@ -89,6 +89,9 @@ pub fn steps(r: &Request, ox: f64) -> Vec<Step> {
         s.push(block_step(0, false, "", &snap, "cut"));
     }
 
+    // Planned as it hangs on the glass; built the other way up, so that the closed top lies on the
+    // bed and prints without supports.
+    common::turn_over(&mut s, glass_gap, top_z);
     s
 }
 

@@ -164,4 +164,30 @@ mod tests {
         let p = json!({"preset": "custom", "top_diameter": 40.0, "bottom_diameter": 45.0});
         assert!(hydro_net_cup::request(&p).is_err());
     }
+
+    #[test]
+    fn turning_over_keeps_size_and_order_along_x() {
+        use common::{Block, block_step, cylinder_step};
+        let mut steps = vec![
+            block_step(0, true, "A", &Block::new([1.0, 2.0, 3.0], [11.0, 6.0, 8.0]), "new"),
+            cylinder_step(0, false, "", [4.0, 5.0, 1.0], 6.0, 7.0, None, "cut"),
+        ];
+        common::turn_over(&mut steps, 10.0, 20.0);
+        assert_eq!(steps[0].params["corner"], json!([1.0, 4.0, 12.0]));
+        assert_eq!(steps[0].params["width"], json!(4.0));
+        assert_eq!(steps[1].params["base"], json!([4.0, 5.0, 19.0]));
+        assert_eq!(steps[1].params["axis"], json!([0.0, 0.0, -1.0]));
+    }
+
+    #[test]
+    fn rim_parts_lie_on_their_closed_top() {
+        let p = json!({});
+        let holder = rim_probe_holder::steps(&rim_probe_holder::request(&p).unwrap(), 0.0);
+        let clip = hose_rim_clip::steps(&hose_rim_clip::request(&p).unwrap(), 0.0);
+        // The glass slot is open at the top: it starts above the closed wall and leaves the part.
+        for (steps, slot, wall) in [(&holder, 2, 4.5), (&clip, 1, 3.5)] {
+            assert_eq!(steps[0].params["corner"][2], json!(0.0));
+            assert_eq!(steps[slot].params["corner"][2], json!(wall));
+        }
+    }
 }

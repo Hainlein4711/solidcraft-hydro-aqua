@@ -1,7 +1,7 @@
 {
   "id": "hydro-aqua",
   "name": "Hydro & Aqua",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "min_host_version": "0.68.0",
   "description": "Parametric aquarium & hydroponics hardware: glass-rim probe & dosing holders, magnetic/rim coral frag racks, tapered net cups, NFT/tower pipe collars, and hose rim clips.",
   "capabilities": [
@@ -26,6 +26,11 @@
       "view.fit",
       "plugin.preview"
     ],
+    "limits": {
+      "fuel": 1000000000,
+      "memory_mib": 64,
+      "deadline_ms": 5000
+    },
     "ribbon_groups": [
       {
         "label": "Hydro & Aqua",
