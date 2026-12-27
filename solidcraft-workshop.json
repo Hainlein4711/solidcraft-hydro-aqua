@@ -3,7 +3,7 @@
   "id": "hydro-aqua",
   "name": "Hydro & Aqua",
   "kind": "plugin",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
   "summary": "Aquarium and hydroponics parts to print: rim holders for probes and dosing tubes, coral frag racks, net cups, NFT and tower collars, hose clips.",
@@ -23,7 +23,7 @@
   ],
   "permissions": [],
   "files": [
-    { "asset": "hydro-aqua-0.1.3.zip", "role": "package" },
+    { "asset": "hydro-aqua-0.1.4.zip", "role": "package" },
     { "path": "images/workshop-card.png", "role": "image" },
     { "path": "images/rim-probe-dosing.png", "role": "image" },
     { "path": "images/rim-probe-combo.png", "role": "image" },
