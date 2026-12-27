@@ -182,6 +182,26 @@ pub fn block_step(part: usize, creates: bool, name: &str, b: &Block, op: &str) -
     }
 }
 
+/// Turns finished box and cylinder steps over about an X axis, so that `y` becomes `y_sum - y` and
+/// `z` becomes `z_sum - z`. A turn, not a mirror: the order of the parts along X keeps its meaning.
+pub fn turn_over(steps: &mut [Step], y_sum: f64, z_sum: f64) {
+    for step in steps {
+        let p = &mut step.params;
+        let num = |v: &Value| v.as_f64().unwrap_or_default();
+        if p.get("corner").is_some() {
+            let y = y_sum - num(&p["corner"][1]) - num(&p["width"]);
+            let z = z_sum - num(&p["corner"][2]) - num(&p["height"]);
+            p["corner"][1] = json!(round(y));
+            p["corner"][2] = json!(round(z));
+        } else if p.get("base").is_some() {
+            let axis = p.get("axis").cloned().unwrap_or(json!([0.0, 0.0, 1.0]));
+            p["axis"] = json!([num(&axis[0]), round(-num(&axis[1])), round(-num(&axis[2]))]);
+            p["base"][1] = json!(round(y_sum - num(&p["base"][1])));
+            p["base"][2] = json!(round(z_sum - num(&p["base"][2])));
+        }
+    }
+}
+
 #[allow(clippy::too_many_arguments)]
 pub fn cylinder_step(
     part: usize,
