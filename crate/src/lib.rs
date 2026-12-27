@@ -4,6 +4,7 @@
 mod common;
 mod coral_frag_rack;
 mod hose_rim_clip;
+mod host;
 mod hydro_net_cup;
 mod nft_pipe_collar;
 mod rim_probe_holder;
@@ -12,12 +13,12 @@ mod rim_probe_holder;
 mod component {
     wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
 
-    use craft::plugin::commands;
     use craft::plugin::types::{FieldFailure, PluginError};
     use exports::craft::plugin::entry::Guest;
     use serde_json::{Value, json};
 
     use crate::common::{self, PlanError, Step};
+    use crate::host::commands;
     use crate::{
         coral_frag_rack, hose_rim_clip, hydro_net_cup, nft_pipe_collar, rim_probe_holder,
     };
@@ -26,26 +27,31 @@ mod component {
 
     impl Guest for Plugin {
         fn execute(entry: String, params: String) -> Result<String, PluginError> {
-            let params: Value =
-                serde_json::from_str(&params).map_err(|e| invalid("params", e.to_string()))?;
-            common::object(&params).map_err(from_plan)?;
-            let preview = params
-                .get("preview")
-                .and_then(Value::as_bool)
-                .unwrap_or(false);
-            let result = match entry.as_str() {
-                "rim-probe-holder" => run_rim_probe(&params),
-                "coral-frag-rack" => run_frag_rack(&params),
-                "hydro-net-cup" => run_net_cup(&params),
-                "nft-pipe-collar" => run_pipe_collar(&params),
-                "hose-rim-clip" => run_hose_clip(&params),
-                other => Err(invalid("entry", format!("unknown entry: {other}"))),
-            };
-            if result.is_ok() && !preview {
-                let _ = commands::run("view.fit", "{}");
-            }
-            result
+            commands::start();
+            run_entry(&entry, &params).map_err(|e| commands::name_field(&entry, e))
         }
+    }
+
+    fn run_entry(entry: &str, params: &str) -> Result<String, PluginError> {
+        let params: Value =
+            serde_json::from_str(params).map_err(|e| invalid("params", e.to_string()))?;
+        common::object(&params).map_err(from_plan)?;
+        let preview = params
+            .get("preview")
+            .and_then(Value::as_bool)
+            .unwrap_or(false);
+        let result = match entry {
+            "rim-probe-holder" => run_rim_probe(&params),
+            "coral-frag-rack" => run_frag_rack(&params),
+            "hydro-net-cup" => run_net_cup(&params),
+            "nft-pipe-collar" => run_pipe_collar(&params),
+            "hose-rim-clip" => run_hose_clip(&params),
+            other => Err(invalid("entry", format!("unknown entry: {other}"))),
+        };
+        if result.is_ok() && !preview {
+            let _ = commands::run("view.fit", "{}");
+        }
+        result
     }
 
     fn run_steps(steps: &[Step], mut names: Vec<String>) -> Result<Vec<String>, PluginError> {
